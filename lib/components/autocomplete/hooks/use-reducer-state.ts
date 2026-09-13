@@ -47,7 +47,7 @@ export const useReducerState = <T>(
     dispatch({ type: 'ON_SELECT_ITEM', payload: item })
   }
 
-  const onAddItem = async (item: T) => {
+  const onAddItem = (item: T) => {
     dispatch({ type: 'ON_ADD_ITEM', payload: item })
   }
 
@@ -64,18 +64,31 @@ export const useReducerState = <T>(
   }
 
   useSyncStates({
-    externalState: defaultValues?.selectedItems ?? [],
-    internalState: state.selectedItems ?? [],
-    onExternalChange: (externalSelectedItems) => {
-      queueMicrotask(() =>
-        dispatch({
-          type: 'SYNC_SELECTED_ITEMS',
-          payload: externalSelectedItems
-        })
-      )
+    items: {
+      externalState: defaultValues?.items ?? [],
+      internalState: state.items ?? [],
+      onExternalChange: (externalItems) => {
+        queueMicrotask(() =>
+          dispatch({ type: 'SYNC_ITEMS', payload: externalItems })
+        )
+      }
     },
-    onInternalChange: (internalSelectedItems) => {
-      queueMicrotask(() => handlers?.onSelectionChange?.(internalSelectedItems))
+    selectedItems: {
+      externalState: defaultValues?.selectedItems ?? [],
+      internalState: state.selectedItems ?? [],
+      onExternalChange: (externalSelectedItems) => {
+        queueMicrotask(() =>
+          dispatch({
+            type: 'SYNC_SELECTED_ITEMS',
+            payload: externalSelectedItems
+          })
+        )
+      },
+      onInternalChange: (internalSelectedItems) => {
+        queueMicrotask(() =>
+          handlers?.onSelectionChange?.(internalSelectedItems)
+        )
+      }
     }
   })
 

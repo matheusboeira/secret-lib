@@ -16,6 +16,7 @@ export type ReducerActions<T> =
   | { type: 'ON_TRASH_ITEM'; payload: T }
   | { type: 'ON_UPDATE_ITEM'; payload: { oldValue: T; newValue: T } }
   | { type: 'SYNC_SELECTED_ITEMS'; payload: T[] }
+  | { type: 'SYNC_ITEMS'; payload: T[] }
 
 export type InternalReducerState<T> = ReducerState<T>
 export type ReducerHandlers<T> = AutocompleteContextOuterHandlers<T>

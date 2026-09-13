@@ -79,6 +79,19 @@ const updateItemList = <T>(list: T[], oldValue: T, newValue: T) => {
   }
 }
 
+const resolveItem = <T>(
+  hashMap: Map<string, T>,
+  items: T[],
+  selectedItems: T[],
+  payload: T
+): T | undefined => {
+  return (
+    hashMap.get(getItemHash(payload)) ??
+    findEqualItem(items, payload) ??
+    findEqualItem(selectedItems, payload)
+  )
+}
+
 export const createReducerState = <T>({
   cacheItems
 }: {
@@ -110,13 +123,17 @@ export const createReducerState = <T>({
       }
     },
     ON_SELECT_ITEM: (state, action) => {
-      const cachedItem = initialHashMap.get(getItemHash(action.payload))
-      const item = cachedItem ?? findEqualItem(state.items, action.payload)
+      const item = resolveItem(
+        initialHashMap,
+        state.items,
+        state.selectedItems ?? [],
+        action.payload
+      )
       if (!item) return state
 
       const updatedSelectedItems = toggleItem(
         state.selectedItems ?? [],
-        cachedItem ?? action.payload,
+        item,
         state.mode
       )
 
@@ -174,11 +191,16 @@ export const createReducerState = <T>({
       }
     },
     ON_TRASH_ITEM: (state, action) => {
-      const cachedItem = initialHashMap.get(getItemHash(action.payload))
-      const item = cachedItem ?? findEqualItem(state.items, action.payload)
+      const item = resolveItem(
+        initialHashMap,
+        state.items,
+        state.selectedItems ?? [],
+        action.payload
+      )
       if (!item) return state
 
       const updatedItems = state.items.filter((i) => !isEqual(i, item))
+
       const updatedSelectedItems = toggleItem(
         state.selectedItems ?? [],
         item,
@@ -198,6 +220,20 @@ export const createReducerState = <T>({
       return {
         ...state,
         selectedItems: action.payload
+      }
+    },
+    SYNC_ITEMS: (state, action) => {
+      const isDiff = !isEqual(state.items, action.payload)
+      if (!isDiff) return state
+
+      const prunedSelectedItems = (state.selectedItems ?? []).filter(
+        (selected) => action.payload.some((item: T) => isEqual(item, selected))
+      )
+
+      return {
+        ...state,
+        items: action.payload,
+        selectedItems: prunedSelectedItems
       }
     }
   })

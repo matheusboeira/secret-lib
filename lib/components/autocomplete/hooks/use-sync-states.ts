@@ -1,7 +1,7 @@
 import { isEqual } from '@/lib/core/utils/is-equal'
 import { useEffect, useRef } from 'react'
 
-type SyncStatesConfig<T> = {
+type SyncEntryConfig<T> = {
   externalState: T
   internalState: T
   onExternalChange: (externalState: T) => void
@@ -10,40 +10,68 @@ type SyncStatesConfig<T> = {
   skipInitialSync?: boolean
 }
 
-export function useSyncStates<T>({
-  externalState,
-  internalState,
-  onExternalChange,
-  onInternalChange,
-  compareFn = isEqual,
-  skipInitialSync = true
-}: SyncStatesConfig<T>) {
-  const isMounted = useRef(false)
-  const previousExternal = useRef(externalState)
-  const previousInternal = useRef(internalState)
-  const areStatesSynced = compareFn(internalState, externalState)
+type SyncStatesMap = Record<string, SyncEntryConfig<any>>
+type PreviousValue = { external: unknown; internal: unknown }
 
-  /** Sync external → internal */
+const isSingleEntry = (
+  config: SyncEntryConfig<any> | SyncStatesMap
+): config is SyncEntryConfig<any> => 'externalState' in config
+
+export function useSyncStates<T>(config: SyncEntryConfig<T>): void
+export function useSyncStates<TMap extends SyncStatesMap>(config: TMap): void
+
+export function useSyncStates(config: SyncEntryConfig<any> | SyncStatesMap) {
+  const entries: SyncStatesMap = isSingleEntry(config)
+    ? { __default__: config }
+    : config
+
+  const isMounted = useRef(false)
+  const previous = useRef<Record<string, PreviousValue>>({})
+
   useEffect(() => {
-    if (!isMounted.current && skipInitialSync) {
-      isMounted.current = true
-      return
+    const firstRun = !isMounted.current
+
+    for (const key of Object.keys(entries)) {
+      const {
+        externalState,
+        internalState,
+        onExternalChange,
+        onInternalChange,
+        compareFn = isEqual,
+        skipInitialSync = true
+      } = entries[key]
+
+      const prev = previous.current?.[key]
+
+      if (!prev) {
+        previous.current[key] = {
+          external: externalState,
+          internal: internalState
+        }
+        continue
+      }
+
+      const areStatesSynced = compareFn(internalState, externalState)
+
+      if (!(firstRun && skipInitialSync)) {
+        const externalChanged = !compareFn(prev.external, externalState)
+        const internalChanged = !compareFn(prev.internal, internalState)
+
+        if (externalChanged) {
+          onExternalChange(externalState)
+        }
+
+        if (internalChanged && !areStatesSynced && onInternalChange) {
+          onInternalChange(internalState)
+        }
+      }
+
+      previous.current[key] = {
+        external: externalState,
+        internal: internalState
+      }
     }
 
-    const externalChanged = !compareFn(previousExternal.current, externalState)
-    if (externalChanged) onExternalChange(externalState)
-
-    previousExternal.current = externalState
     isMounted.current = true
-  }, [externalState, compareFn, onExternalChange, skipInitialSync])
-
-  /** Sync internal → external */
-  useEffect(() => {
-    if (!isMounted.current || !onInternalChange) return
-
-    const internalChanged = !compareFn(previousInternal.current, internalState)
-    if (internalChanged && !areStatesSynced) onInternalChange(internalState)
-
-    previousInternal.current = internalState
-  }, [internalState, areStatesSynced, compareFn, onInternalChange])
+  })
 }
