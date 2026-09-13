@@ -1,23 +1,19 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useRef } from 'react'
 
 export function useCallbackRefs<
   T extends Record<string, (...args: any[]) => any>
 >(callbacks: Partial<T>): Partial<T> {
-  const refs = useRef<Partial<Record<keyof T, T[keyof T]>>>({})
+  const refs = useRef<Partial<T>>(callbacks)
+  const stableCallbacksRef = useRef<Partial<T>>({})
 
-  useEffect(() => {
-    for (const key in callbacks) {
-      refs.current[key] = callbacks[key]
-    }
-  }, [callbacks])
-
-  const stableCallbacks = {} as Partial<T>
+  refs.current = callbacks
 
   for (const key in callbacks) {
-    stableCallbacks[key] = useCallback((...args: any[]) => {
-      return refs.current[key]?.(...args)
-    }, []) as T[typeof key]
+    if (!stableCallbacksRef.current[key]) {
+      stableCallbacksRef.current[key] = ((...args: any[]) =>
+        refs.current[key]?.(...args)) as T[typeof key]
+    }
   }
 
-  return stableCallbacks
+  return stableCallbacksRef.current
 }
