@@ -13,13 +13,14 @@ export const Chip = ({
   children,
   isClosable,
   onClose,
+  className,
   ...props
 }: ChipProps) => {
   const closable = isClosable === undefined ? Boolean(onClose) : isClosable
   const pressProps = usePress({ onPress: onClose })
 
   return (
-    <div className={chip.base()} {...props}>
+    <div className={chip.base(className)} {...props}>
       {children}
       {closable && (
         <button type="button" className={chip.icon()} {...pressProps}>
