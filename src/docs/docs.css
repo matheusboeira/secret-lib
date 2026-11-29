@@ -1,0 +1,11 @@
+.doc-preview :is(button:not([class]), button[class=""]) {
+	@apply rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium shadow-sm transition;
+	@apply hover:bg-zinc-50 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50;
+	@apply outline-none focus-visible:outline-blue-500;
+	@apply dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800;
+}
+
+.doc-preview :is(input:not([class]), input[class=""]) {
+	@apply w-64 max-w-full rounded-lg border border-zinc-200 bg-transparent px-3 py-1.5 text-sm;
+	@apply outline-none focus-visible:border-blue-500 dark:border-zinc-800;
+}

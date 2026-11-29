@@ -2,7 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { scan } from 'react-scan'
 import '../lib/index.css'
-import App from './App'
+import './docs/docs.css'
+import { App } from './App'
 import { ThemeInitializer } from './components/theme/theme-initializer'
 
 scan({})

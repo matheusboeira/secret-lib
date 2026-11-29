@@ -7,11 +7,12 @@
 		"strict": true,
 		"esModuleInterop": true,
 		"skipLibCheck": true,
-		"types": ["react", "react-dom"],
+		"types": ["react", "react-dom", "vite/client"],
 		"baseUrl": ".",
 		"paths": {
 			"@/*": ["src/*"],
-			"@/lib/*": ["lib/*"]
+			"@/lib/*": ["lib/*"],
+			"secret-lib": ["lib/index.ts"]
 		}
 	},
 	"include": ["src", "lib"]
