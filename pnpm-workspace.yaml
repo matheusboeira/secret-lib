@@ -1,0 +1,12 @@
+allowBuilds:
+  '@biomejs/biome': false
+  esbuild: false
+
+overrides:
+  sucrase: ^3.35.1
+  rollup: ^4.59.0
+  yaml: ^2.8.3
+  source-map-js: ^1.2.2
+  picomatch@2: ^2.3.2
+  picomatch@4: ^4.0.4
+  postcss-selector-parser@6: ^6.1.5
