@@ -1,6 +1,7 @@
 import type React from 'react'
 import { forwardRef } from 'react'
 import type { AutocompleteProps } from './@types'
+import { AutocompleteDescription } from './autocomplete.description'
 import { AutocompleteLabel } from './autocomplete.label'
 import { AutocompleteMenuItems } from './autocomplete.menu-items'
 import { AutocompleteSearch } from './autocomplete.search'
@@ -9,7 +10,6 @@ import { AutocompleteWrapper } from './autocomplete.wrapper'
 import { CloseButton } from './buttons/clear-button'
 import { OpenMenuItemsButton } from './buttons/open-menu-items-button'
 import { AutocompleteProvider } from './context/autocomplete.provider'
-import { AutocompleteDescription } from './autocomplete.description'
 
 const AutocompleteComponent = <T,>(
   {

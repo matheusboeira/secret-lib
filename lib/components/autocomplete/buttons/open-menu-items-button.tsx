@@ -1,6 +1,6 @@
-import { SelectorIcon } from '@/lib/core/icons'
-import { usePress } from '@/lib/hooks'
 import { memo } from 'react'
+import { SelectorIcon } from '../../../core/icons'
+import { usePress } from '../../../hooks'
 import { autocomplete } from '../autocomplete.variants'
 import { useAutocompleteStore } from '../hooks/use-autocomplete-context'
 

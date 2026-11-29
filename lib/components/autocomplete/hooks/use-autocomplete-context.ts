@@ -1,6 +1,6 @@
-import type { StoreMethods } from '@/lib/core/stores/hooks/use-global-store'
-import { useGlobalStore } from '@/lib/core/stores/hooks/use-global-store'
 import { useContext } from 'react'
+import type { StoreMethods } from '../../../core/stores/hooks/use-global-store'
+import { useGlobalStore } from '../../../core/stores/hooks/use-global-store'
 import type { AutocompleteContextProps } from '../@types'
 import { AutocompleteContext } from '../context/autocomplete.context'
 

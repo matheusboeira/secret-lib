@@ -1,5 +1,5 @@
-import type { ClassValue } from '@/lib/core/utils/create-variants'
-import type { UseDisclosureReturn } from '@/lib/hooks'
+import type { ClassValue } from '../../../core/utils/create-variants'
+import type { UseDisclosureReturn } from '../../../hooks'
 import type { autocomplete } from '../autocomplete.variants'
 import type { AutocompleteRefs } from '../hooks/use-refs'
 

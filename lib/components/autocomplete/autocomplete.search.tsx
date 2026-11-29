@@ -1,6 +1,6 @@
-import { useShakeAnimation } from '@/lib/hooks/use-shake-animation'
-import { useStateDebounce } from '@/lib/hooks/use-state-debounce'
 import { type KeyboardEvent, forwardRef, useImperativeHandle } from 'react'
+import { useShakeAnimation } from '../../hooks/use-shake-animation'
+import { useStateDebounce } from '../../hooks/use-state-debounce'
 import type { AutocompleteSearchHandlers } from './@types'
 import { autocomplete } from './autocomplete.variants'
 import { useAutocompleteStore } from './hooks/use-autocomplete-context'

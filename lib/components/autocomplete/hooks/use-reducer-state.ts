@@ -1,5 +1,5 @@
-import { isEqual } from '@/lib/core/utils/is-equal'
 import { useMemo, useReducer } from 'react'
+import { isEqual } from '../../../core/utils/is-equal'
 import type { ReducerHandlers, ReducerState } from '../@types/reducer.types'
 import { createReducerState } from './helpers'
 import { useSyncStates } from './use-sync-states'

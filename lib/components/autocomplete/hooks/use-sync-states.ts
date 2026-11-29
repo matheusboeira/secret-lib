@@ -1,5 +1,5 @@
-import { isEqual } from '@/lib/core/utils/is-equal'
 import { useEffect, useRef } from 'react'
+import { isEqual } from '../../../core/utils/is-equal'
 
 type SyncEntryConfig<T> = {
   externalState: T

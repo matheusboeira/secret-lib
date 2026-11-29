@@ -11,9 +11,9 @@ A personal lightweight library for React, focused on filling the gaps left by ot
 ## Pre Requirements
 
 - [TailwindCSS](https://tailwindcss.com/) ~ 3.4
-- [React](https://reactjs.org/) >= 18
+- [React](https://reactjs.org/) 18 or 19
 - [clsx](https://github.com/lukeed/clsx) >= 2.0
-- [tailwind-merge*](https://github.com/dcastil/tailwind-merge) >= 3.2
+- [tailwind-merge*](https://github.com/dcastil/tailwind-merge) ^2.6 (the version line for Tailwind CSS 3)
 
 It uses the `cn` utility function, which relies on `clsx` and `tailwind-merge`. This pattern is common in libraries that work with TailwindCSS.
 
@@ -29,7 +29,7 @@ It uses the `cn` utility function, which relies on `clsx` and `tailwind-merge`. 
 ## 🚀 Installation
 
 ```bash
-pnpm add secret-lib tailwind-merge clsx
+pnpm add secret-lib tailwind-merge@^2.6 clsx
 ```
 
 Then, you'll need to update your `tailwind.config.js`

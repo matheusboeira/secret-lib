@@ -1,7 +1,7 @@
-import { CheckedIcon } from '@/lib/core/icons'
-import { isEqual } from '@/lib/core/utils/is-equal'
-import { usePress } from '@/lib/hooks'
 import { forwardRef, useMemo } from 'react'
+import { CheckedIcon } from '../../core/icons'
+import { isEqual } from '../../core/utils/is-equal'
+import { usePress } from '../../hooks'
 import { autocomplete } from './autocomplete.variants'
 import { useAutocompleteStore } from './hooks/use-autocomplete-context'
 

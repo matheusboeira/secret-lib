@@ -1,6 +1,6 @@
-import type { UseDisclosureReturn } from '@/lib/hooks'
+import { createStore } from '../../../core/stores/create-store'
+import type { UseDisclosureReturn } from '../../../hooks'
 import type { AutocompleteRefs } from '../hooks/use-refs'
-import { createStore } from '@/lib/core/stores/create-store'
 
 export type AutocompleteState<T> = {
   items: T[]

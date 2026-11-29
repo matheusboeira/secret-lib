@@ -1,4 +1,4 @@
-import { cn } from '@/lib/core/utils/cn'
+import { cn } from './cn'
 
 type ClassArray = ClassValue[]
 type ClassDictionary = {

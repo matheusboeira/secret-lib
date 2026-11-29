@@ -1,7 +1,7 @@
-import { createStore } from '@/lib/core/stores/create-store'
-import { useDisclosure } from '@/lib/hooks'
-import { useClickOutside } from '@/lib/hooks/use-click-outside'
 import { useEffect, useId, useState } from 'react'
+import { createStore } from '../../../core/stores/create-store'
+import { useDisclosure } from '../../../hooks'
+import { useClickOutside } from '../../../hooks/use-click-outside'
 import type {
   AutocompleteContextProps,
   AutocompleteProviderProps

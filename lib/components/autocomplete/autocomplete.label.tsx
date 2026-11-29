@@ -1,6 +1,6 @@
 import { memo } from 'react'
-import { useAutocompleteStore } from './hooks/use-autocomplete-context'
 import { autocomplete } from './autocomplete.variants'
+import { useAutocompleteStore } from './hooks/use-autocomplete-context'
 
 type AutocompleteLabelProps = {
   children: React.ReactNode

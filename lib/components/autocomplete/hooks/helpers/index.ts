@@ -1,5 +1,5 @@
-import { createReducer } from '@/lib/core/utils/create-reducer'
-import { isEqual } from '@/lib/core/utils/is-equal'
+import { createReducer } from '../../../../core/utils/create-reducer'
+import { isEqual } from '../../../../core/utils/is-equal'
 import type { ReducerActions, ReducerState } from '../../@types/reducer.types'
 
 const getItemHash = <T>(item: T): string => {

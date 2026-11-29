@@ -1,6 +1,6 @@
-import { XIcon } from '@/lib/core/icons'
-import { usePress } from '@/lib/hooks'
 import type { ComponentProps } from 'react'
+import { XIcon } from '../../core/icons'
+import { usePress } from '../../hooks'
 import { chip } from './chip.variants'
 
 export type ChipProps = ComponentProps<'div'> & {

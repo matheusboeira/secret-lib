@@ -1,4 +1,4 @@
-import { createVariants } from '@/lib/core/utils/create-variants'
+import { createVariants } from '../../core/utils/create-variants'
 
 export const chip = createVariants({
   base: [

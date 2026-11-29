@@ -1,9 +1,9 @@
 import { cloneElement, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { cn } from '../../core/utils/cn'
 import { usePress, useTransitionVisibility } from '../../hooks'
 import type { TooltipProps } from './@types'
 import { tooltip } from './tooltip.variants'
-import { cn } from '@/lib/core/utils/cn'
 
 const OFFSET_BORDER = 10
 

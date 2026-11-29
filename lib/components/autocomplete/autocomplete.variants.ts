@@ -1,4 +1,4 @@
-import { createVariants } from '@/lib/core/utils/create-variants'
+import { createVariants } from '../../core/utils/create-variants'
 
 export const autocomplete = createVariants({
   baseWrapper: [
@@ -34,7 +34,7 @@ export const autocomplete = createVariants({
     'bg-zinc-100 dark:bg-zinc-900 text-black dark:text-white',
     'overflow-y-auto transition-all duration-200 ease-in-out',
     'opacity-0 -translate-y-2 pointer-events-none',
-    'top-full mt-2 pt-2 scrollbar-hide'
+    'top-full mt-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
   ],
   emptyContentWrapper: ['p-2 text-sm'],
   descriptionWrapper: ['px-1 text-sm text-zinc-500 dark:text-zinc-400'],
