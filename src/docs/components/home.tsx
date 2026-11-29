@@ -2,7 +2,7 @@ import { DOC_GROUPS } from '../doc-page'
 import { DOC_PAGES } from '../doc-pages'
 import { CodeBlock } from './code-block'
 
-const INSTALL_CODE = 'pnpm add secret-lib tailwind-merge clsx'
+const INSTALL_CODE = 'pnpm add secret-lib tailwind-merge@^2.6 clsx'
 
 const TAILWIND_CODE = `export default {
   content: [

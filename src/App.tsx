@@ -38,7 +38,7 @@ export const App = () => {
         </div>
       </header>
       <div className="mx-auto flex max-w-7xl gap-10 px-4">
-        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 overflow-y-auto py-8 scrollbar-hide md:block">
+        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 overflow-y-auto py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:block">
           <Sidebar slug={slug} />
         </aside>
         <main className="min-w-0 max-w-3xl flex-1 py-10">

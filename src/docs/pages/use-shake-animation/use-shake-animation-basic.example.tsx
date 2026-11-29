@@ -26,6 +26,7 @@ export const UseShakeAnimationBasic = () => {
           value={email}
           placeholder="you@email.com"
           onChange={(event) => setEmail(event.target.value)}
+          className="w-64 rounded-lg border border-zinc-200 bg-transparent px-3 py-1.5 text-sm outline-none focus-visible:border-blue-500 dark:border-zinc-800"
         />
         <button type="submit">Subscribe</button>
       </div>

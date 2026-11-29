@@ -34,7 +34,7 @@ export const CodeBlock = ({ code, className }: CodeBlockProps) => {
         language="tsx"
       >
         {({ tokens, getLineProps, getTokenProps }) => (
-          <pre className="overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-50 p-4 pr-12 text-sm leading-relaxed scrollbar-hide dark:border-zinc-100/5 dark:bg-zinc-900">
+          <pre className="overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-50 p-4 pr-12 text-sm leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-zinc-100/5 dark:bg-zinc-900">
             <code>
               {tokens.map((line, lineIndex) => (
                 <div key={lineIndex} {...getLineProps({ line })}>
